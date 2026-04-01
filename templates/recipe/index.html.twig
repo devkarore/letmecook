@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-center">{% block title %}<H2>Liste des recettes</h2>{% endblock %}</div>
+    <div class="example-wrapper">
+        <div class="row">
+            {% for recipe in recipes %}
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="recipe card h-100 p-3">
+                        <h5>{{ recipe.title }}</h5>
+                        <h6>De <a href="{{ path('app_recipe_author', {author: recipe.author}) }}">{{ recipe.author }}</a></h6>
+                        <p class="fs-6"><a href="{{ path('app_recipe_difficulty', {level: recipe.difficulty}) }}">{{ recipe.difficulty }}</a> en {{ recipe.duration }} minutes </p>
+                        <div class="d-flex justify-content-end">
+                            <a class="btn btn-info w-50" href="{{ path('app_recipe_detail', {id: recipe.id}) }}" >En savoir +</a>                        
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <p>Nombre de recettes : {{ nbRecipes }}</p>
+    </div>
+</div>
+{% endblock %}
