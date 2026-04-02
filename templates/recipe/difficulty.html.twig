@@ -10,7 +10,7 @@
 
 <div class="container mt-5">
     <a href="{{ path('app_recipes') }}"> ← Retour à la liste à la liste des recettes</a>
-    <div class="d-flex justify-content-center">{% block title %}<H2>Liste des recettes 
+    <div class="d-flex justify-content-center">{% block title %}<H2>Liste des recettes</h2>
     
     {% if difficulty == 'Facile' %}
                 <strong class="text-success textShadows">Facile</strong> 
@@ -24,7 +24,7 @@
     
     {# {{ difficulty }} #}
     
-    </h2>{% endblock %}</div>
+    {% endblock %}</div>
     <div class="example-wrapper">
         <div class="row">
             {% for level in difficultyAAfficher %}
